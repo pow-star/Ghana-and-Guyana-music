@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Sound of Two Nations</title>
+<meta name="claude:search" content="An interactive music encyclopedia of Ghana and Guyana. Readers explore eras, a timeline, artists, instruments and listening links, with search. Designed like a two-sided record.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f1;--card:#fff;--ink:#142a22;--mute:#52675e;--line:#cdd8cf;--gh:#a3271f;--gy:#0b6b55;--gold:#e8b21a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c18;--card:#172822;--ink:#e8efe9;--mute:#9fb3a9;--line:#2c433a;--gh:#ff8a7d;--gy:#5fd0b0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c18;--card:#172822;--ink:#e8efe9;--mute:#9fb3a9;--line:#2c433a;--gh:#ff8a7d;--gy:#5fd0b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15;margin:.2em 0 .5em}h1{font-size:clamp(2.2rem,7vw,4rem)}
+header,main,footer{max-width:1000px;margin:auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:6px}a{color:inherit}
+nav a,button{font:inherit;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:99px;cursor:pointer}
+[aria-current=page],[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input{font:inherit;width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:center}.hero>div{flex:1 1 300px}
+.disc{width:min(340px,85vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;overflow:hidden;background:#111;display:flex}
+.disc a{width:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:1.5rem "Young Serif",serif;background:repeating-radial-gradient(circle at 100% 50%,#0000 0 8px,#ffffff18 8px 9px),#8f211a}
+.disc a+a{background:repeating-radial-gradient(circle at 0 50%,#0000 0 8px,#ffffff18 8px 9px),#095944}
+.disc i{position:absolute;inset:39%;border-radius:50%;background:var(--gold);border:14px double #111}
+article,.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px;padding:14px 18px;margin:12px 0}
+.gh{--c:var(--gh)}.gy{--c:var(--gy)}small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+.tl{border-left:4px solid var(--gold);padding-left:16px}summary{cursor:pointer;font-weight:700}
+</style></head><body>
+<header><h3>The Sound of Two Nations</h3><nav id="nav"></nav><input id="q" type="search" placeholder="Search artists, genres, instruments, songs" aria-label="Search"></header>
+<main id="main"></main>
+<footer><small>Dates marked “c.” are approximate. Oral traditions are far older than their first written record. Current to December 2026.</small></footer>
+<script>
+// era: nation|year|when|title|text
+const E=`gh|0|Before colonial rule|Drums, voices and court music|Music served worship, work, funerals and royal courts. Among the Akan, fontomfrom ensembles and atumpan talking drums carried praise and history, with adowa as a graceful dance. Ewe communities developed layered polyrhythm in pieces such as agbadza. In the north, Dagbamba lunsi drummers served as historians, and xylophone and fiddle traditions flourished.
+gh|1880|Late 1800s|Brass bands and coastal fusion|Military and mission brass bands met local rhythm in coastal towns. Sailors, including Kru seamen from Liberia, spread guitar finger styles through the ports.
+gh|1920|c. 1900s–1920s|Palm-wine music|Small groups played guitar and percussion where palm wine was shared. The song “Yaa Amponsah” became a foundation pattern, and Kwame Asare’s group recorded in London in 1928.
+gh|1925|1920s|Highlife gets its name|Elite dance orchestras played local tunes. People outside the venues called the sound “highlife”, after the society life inside.
+gh|1948|1940s–1960s|Dance-band highlife|E. T. Mensah and the Tempos blended highlife with swing and Afro-Cuban rhythm. Ramblers and Broadway bands followed, and the music became a sound of independence in 1957.
+gh|1952|1950s–1970s|Guitar-band highlife|E. K. Nyame made Twi-language guitar highlife central to concert party theatre. Nana Ampadu’s African Brothers carried its storytelling forward.
+gh|1970|1970s|Afro-rock, funk and roots|Osibisa took Ghanaian rhythm abroad from London. Ebo Taylor, C. K. Mann and Gyedu-Blay Ambolley wove funk and jazz into highlife.
+gh|1983|1980s|Burger highlife and gospel|Ghanaians in Germany added synthesisers and drum machines; George Darko’s “Ako Te Brofo” is a landmark. Gospel highlife grew strongly at home.
+gh|1994|1990s–2000s|Hiplife|Reggie Rockstone championed rapping in Twi over hip-hop and highlife beats. Obrafour and others deepened the form.
+gh|2011|2010s|Azonto and Afrobeats|The azonto dance travelled worldwide, and Ghanaian artists became major voices in the wider Afrobeats movement.
+gh|2020|2020–2026|Asakaa drill and a global stage|Kumasi’s Asakaa scene put drill into Twi. In 2025 UNESCO listed highlife music and dance as intangible heritage. In 2026 Spotify named Black Sherif Ghana’s most-streamed artist, while the country mourned Ebo Taylor.
+gy|0|Before colonisation|Indigenous music|Guyana’s Indigenous peoples used song, dance, flutes, rattles and drums such as the sambura in ceremony and communal life. Practices differ between nations and many continue today.
+gy|1700|1600s–1838|African traditions under slavery|Enslaved Africans preserved drumming, call-and-response and spiritual practice despite suppression. Cumfa drumming and the pre-wedding celebration Kwe-Kwe carry that inheritance.
+gy|1838|1835–1917|New arrivals, new sounds|Portuguese workers brought string and band traditions, and Chinese arrivals their own. Indians brought devotional and folk song, the dholak and the dhantal, which grew into tan-singing and later chutney.
+gy|1890|Colonial era|Masquerade and folk song|Street masquerade bands with drums and flute paraded at Christmas. Creole folk songs recorded river, plantation and village life.
+gy|1930|1930s–1950s|Shanto and calypso|Bill Rogers popularised shanto, a witty Guyanese song style related to calypso. Dance orchestras and steelpan grew in the towns.
+gy|1966|1966–1970s|Independence and Mashramani|Independence in 1966 and the 1970 republic encouraged national expression through Mashramani. The Tradewinds, formed by Dave Martins in Toronto, and the Yoruba Singers gave Caribbean pop a Guyanese voice.
+gy|1982|1970s–1990s|Guyanese abroad|Eddy Grant, born in Guyana and based in Britain, reached world charts with “Electric Avenue” and later promoted ringbang. Mad Professor became a leading dub producer in London.
+gy|1990|1990s–2000s|Modern chutney|Chutney absorbed soca and electronic instruments. Terry Gajraj became a favourite across the diaspora.
+gy|2000|2000s–2020s|Soca, reggae and dancehall|Local artists built scenes alongside strong Jamaican and Trinidadian influence, with Mashramani competitions for soca, chutney and calypso, and more recently dancehall.
+gy|2026|2026|The scene now|Nesta Nelson became the first woman to win Guyana’s Dancehall Monarch with “Ride”. Omaiah Hall has been building soca links with Trinidad.`.split('\n').map(l=>l.split('|'));
+// artists: nation|name|genre|note
+const A=`gh|E. T. Mensah|Dance-band highlife|Trumpeter and bandleader of the Tempos, often called the King of Highlife.
+gh|E. K. Nyame|Guitar-band highlife|Shaped Twi guitar highlife and concert party.
+gh|Kofi Ghanaba|Jazz and drumming|Born Guy Warren; an early fuser of African drumming and jazz.
+gh|Ebo Taylor|Highlife and Afro-funk|Guitarist and arranger rediscovered by world audiences late in life; died 2026.
+gh|Daddy Lumba|Burger highlife|One of the most loved highlife singers of his generation.
+gh|Reggie Rockstone|Hiplife|Widely called the father of hiplife.
+gh|Sarkodie|Rap|Leading Twi rapper with international reach.
+gh|Black Sherif|Drill and Afrobeats|Intensely personal songwriter from Konongo.
+gh|Amaarae|Alté and pop|Ghanaian-American artist known for genre-crossing pop.
+gy|Bill Rogers|Shanto|Early recording star of Guyanese popular song.
+gy|Dave Martins|Caribbean pop|Songwriter and leader of the Tradewinds.
+gy|Yoruba Singers|Folk and pop|Group rooted in Afro-Guyanese folk forms.
+gy|Eddy Grant|Pop, reggae, ringbang|International hitmaker, producer and label owner.
+gy|Mad Professor|Dub|Producer and founder of Ariwa studios.
+gy|Terry Gajraj|Chutney|The “Guyana Baboo” of the chutney world.
+gy|Nesta Nelson|Soca and dancehall|2026 Dancehall Monarch.
+gy|Omaiah Hall|Soca|Young soca performer and Road March winner.`.split('\n').map(l=>l.split('|'));
+const I=`gh|Atumpan|Paired talking drums that imitate speech tones.
+gh|Fontomfrom|Large Akan royal drum ensemble.
+gh|Gankogui|Double iron bell that keeps the Ewe timeline.
+gh|Gyil|Wooden xylophone with gourd resonators, played in the north-west.
+gh|Seperewa|Akan harp-lute, a forerunner of highlife guitar lines.
+gh|Kologo|Northern two-stringed lute.
+gy|Sambura|Indigenous hand drum.
+gy|Dholak|Two-headed hand drum central to chutney.
+gy|Dhantal|Steel rod struck with a horseshoe-shaped beater.
+gy|Harmonium|Hand-pumped reed organ used in Indo-Guyanese singing.
+gy|Shak-shak|Rattle used in folk and Indigenous-influenced music.
+gy|Steelpan|Tuned steel drum from Trinidad, adopted in Guyana.`.split('\n').map(l=>l.split('|'));
+// listening: nation|title|artist|type
+const S=`gh|Yaa Amponsah|Kumasi Trio|Song
+gh|All For You|E. T. Mensah|Song
+gh|Ebi Te Yie|African Brothers Band|Song
+gh|Love and Death|Ebo Taylor|Album
+gh|Ako Te Brofo|George Darko|Song
+gh|Second Sermon|Black Sherif|Song
+gh|Iron Boy|Black Sherif|Album
+gy|Honeymooning Couple|Tradewinds|Song
+gy|Black Pepper|Yoruba Singers|Song
+gy|Electric Avenue|Eddy Grant|Song
+gy|Killer on the Rampage|Eddy Grant|Album
+gy|Guyana Baboo|Terry Gajraj|Song
+gy|Ride|Nesta Nelson|Song`.split('\n').map(l=>l.split('|'));
+const N={gh:'Ghana',gy:'Guyana'},$=i=>document.getElementById(i);
+const card=(n,h,s,t)=>`<article class="${n}"><small>${N[n]}${s?', '+s:''}</small><h3>${h}</h3><p>${t}</p></article>`;
+const era=e=>card(e[0],e[3],e[2],e[4]),art=a=>card(a[0],a[1],a[2],a[3]),ins=i=>card(i[0],i[1],'',i[2]),
+song=s=>card(s[0],s[1],s[3],`${s[2]}<br><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(s[1]+' '+s[2])}">Find on Spotify</a> or <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[1]+' '+s[2])}">YouTube</a>`);
+const grid=x=>`<div class="grid">${x}</div>`,by=(L,n,f)=>L.filter(x=>n=='all'||x[0]==n).map(f).join('');
+const P={home:'Home',ghana:'Ghana',guyana:'Guyana',timeline:'Timeline',artists:'Artists',instruments:'Instruments',listen:'Listen',sources:'Sources'};
+let F='all';
+const bar=()=>['all','gh','gy'].map(n=>`<button data-f="${n}" aria-pressed="${F==n}">${N[n]||'Both'}</button>`).join(' ');
+const nation=(n,t,intro)=>`<h1>${t}</h1><p>${intro}</p><div class="tl">${by(E,n,e=>`<details class="card ${n}" ${e[1]<1?'open':''}><summary>${e[3]} <small>${e[2]}</small></summary><p>${e[4]}</p></details>`)}</div><h2>Artists</h2>${grid(by(A,n,art))}<h2>Instruments</h2>${grid(by(I,n,ins))}`;
+function show(){
+const q=$('q').value.trim().toLowerCase(),p=P[location.hash.slice(1)]?location.hash.slice(1):'home';
+$('nav').innerHTML=Object.entries(P).map(([k,v])=>`<a href="#${k}" ${k==p&&!q?'aria-current="page"':''}>${v}</a>`).join('');
+let h;
+if(q){const r=[[E,era],[A,art],[I,ins],[S,song]].map(([L,f])=>L.filter(x=>(N[x[0]]+' '+x.join(' ')).toLowerCase().includes(q)).map(f).join('')).join('');
+h=`<h2>Search results</h2>${r?grid(r):'<p>No matches. Try “highlife”, “chutney” or an artist’s name.</p>'}`}
+else if(p=='ghana')h=nation('gh','The history of music in Ghana','From talking drums to highlife, hiplife and drill.');
+else if(p=='guyana')h=nation('gy','The history of music in Guyana','Indigenous, African, Indian, European and Chinese traditions meeting on South America’s Caribbean coast.');
+else if(p=='timeline')h=`<h1>Timeline</h1>${bar()}<div class="tl">${by([...E].sort((a,b)=>a[1]-b[1]),F,era)}</div>`;
+else if(p=='artists')h=`<h1>Artists</h1>${bar()}${grid(by(A,F,art))}`;
+else if(p=='instruments')h=`<h1>Instruments</h1>${bar()}${grid(by(I,F,ins))}`;
+else if(p=='listen')h=`<h1>Songs and albums</h1>${bar()} <button id="rnd">Surprise me</button><div id="pick"></div>${grid(by(S,F,song))}`;
+else if(p=='sources')h=`<h1>Sources and further reading</h1><ul><li>John Collins’s writing on highlife, including <cite>Highlife Time</cite>.</li><li>Peter Manuel, <cite>East Indian Music in the West Indies</cite> (2000).</li><li>UNESCO Intangible Cultural Heritage list: highlife (2025).</li><li>3News, Pulse Ghana and MyJoyOnline for Ghana in 2026.</li><li>Kaieteur News, Caribbean Life and Caribbean National Weekly for Guyana in 2025–26.</li></ul><p>This is a starting reference. Check key dates against these works before citing them.</p>`;
+else h=`<div class="hero"><div><h1>The Sound of Two Nations</h1><p>A Journey Through the Musical History of Ghana and Guyana. Choose a side of the record.</p></div><div><div class="disc"><a href="#ghana">Ghana</a><a href="#guyana">Guyana</a><i></i></div></div></div><h2>Shared currents</h2><p>West African drumming and call-and-response crossed the Atlantic with enslaved people and remain audible in Guyana. Both countries also remade colonial band music and Caribbean or American styles into something local.</p>`;
+$('main').innerHTML=h}
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){F=b.dataset.f;show()}else{const L=S.filter(x=>F=='all'||x[0]==F);$('pick').innerHTML=song(L[Math.random()*L.length|0])}};
+$('nav').onclick=e=>{const a=e.target.closest('a');if(!a)return;$('q').value='';if(a.hash===location.hash){e.preventDefault();show();scrollTo(0,0)}};
+$('q').oninput=show;onhashchange=()=>{$('q').value='';show();scrollTo(0,0)};show();
+</script></body></html>
